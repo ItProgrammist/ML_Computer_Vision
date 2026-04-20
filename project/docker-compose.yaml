@@ -1,0 +1,9 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./weights:/app/weights
+    command: poetry run python scripts/train.py
