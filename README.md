@@ -5,7 +5,7 @@ Intelligent transport monitoring systems, including automated parking monitoring
 # License Plate Detection
 
 ## Author
-Dmitry Kozlov & Kirill ______, Group 972401
+Dmitry Kozlov & Kirill Malakhov, Group 972401
 
 ## Training
 poetry run train
