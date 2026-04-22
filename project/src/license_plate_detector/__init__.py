@@ -1,0 +1,1 @@
+from .model_impl import My_LicensePlate_Model

@@ -1,0 +1,29 @@
+services:
+  # Base configuration shared by both services
+  base: &base
+    build:
+      context: .
+      dockerfile: Dockerfile.cli
+    image: license-plate-app:latest
+
+    network_mode: host
+    volumes:
+      - ./data:/app/data
+
+  video-mode:
+    <<: *base
+    volumes:
+      - ./input:/app/input
+      - ./output:/app/output
+    command: ["video", "--input-path", "input/traffic.mp4"]
+
+  camera-mode:
+    <<: *base
+    user: "0:0"  # Force root to ensure hardware/socket access
+    environment:
+      - DISPLAY=${DISPLAY}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    devices:
+      - /dev/video0:/dev/video0
+    command: ["stream", "--source", "0", "--skip-N", "3"]
